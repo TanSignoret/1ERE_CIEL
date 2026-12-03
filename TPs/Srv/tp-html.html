@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP CIEL — Langages du web : construire, styliser, créer</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const listItems = document.querySelectorAll('ul.plain > li');
+            listItems.forEach(item => {
+                if (item.querySelector('ul')) {
+                    item.addEventListener('click', function (e) {
+                        if (e.target.tagName === 'A' || e.target.tagName === 'INPUT') return;
+                        this.classList.toggle('active');
+                    });
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <header class="hero col">
+        <div class="eyebrow">Séquence Web — Séance 5</div>
+        <h1>Langages du web : construire, styliser, créer</h1>
+        <p class="lede">Une page web, c'est deux langages qui collaborent : le <strong>HTML</strong> pose la
+            structure, le <strong>CSS</strong> habille cette structure. Aujourd'hui, vous les pratiquez tous les
+            deux, en trois exercices.</p>
+
+        <div class="chips">
+            <span class="chip">1ʳᵉ Bac Pro CIEL</span>
+            <span class="chip">Durée : 2 h</span>
+            <span class="chip">HTML · CSS</span>
+        </div>
+    </header>
+
+    <section id="objectifs">
+        <div class="sec-head"><span class="sec-num">01</span>
+            <h2>Ce que vous allez apprendre</h2><span class="sec-tag">Objectifs</span>
+        </div>
+        <ul class="plain">
+            <li>Choisir la <b>bonne balise</b> pour le bon contenu : titres, paragraphes, images, sections,
+                articles.</li>
+            <li>Écrire des <b>règles CSS</b> pour mettre en forme une page : couleurs, fond, police.</li>
+            <li>Relier une <b>feuille de style CSS</b> à une page HTML.</li>
+            <li><b>Créer</b> une page complète à partir d'un cahier des charges.</li>
+        </ul>
+
+        <h3>Compétences visées</h3>
+        <div class="skills">
+            <div class="skill">
+                <span class="code">Bloc 3 · U32 — Coder</span>
+                <b>Structurer puis mettre en forme</b>
+                <span>Écrire un document HTML correctement balisé, puis le mettre en forme avec une feuille de
+                    style CSS reliée au document.</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="prerequis">
+        <div class="sec-head"><span class="sec-num">02</span>
+            <h2>Ce qu'il faut savoir avant de commencer</h2><span class="sec-tag">Prérequis</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Notion</th>
+                        <th>L'essentiel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>HTML</b></td>
+                        <td>Langage de <b>structure</b> : les balises disent ce qu'est le contenu (un titre, un
+                            paragraphe…). Vu en séance 4.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Balise</b></td>
+                        <td>Marqueur en paires ouvrante/fermante : <code>&lt;p&gt;…&lt;/p&gt;</code>. Les balises
+                            s'emboîtent, jamais en travers.</td>
+                    </tr>
+                    <tr>
+                        <td><b>CSS</b></td>
+                        <td>Langage de <b>style</b> : il dit à quoi ressemble le contenu (couleurs, polices,
+                            marges…). Sans CSS, le navigateur applique son style par défaut.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Le duo à ne pas confondre</b></td>
+                        <td>HTML = « qu'est-ce qu'il y a ? » ; CSS = « à quoi ça ressemble ? ». Un contenu
+                            <b>existe</b> en HTML, il <b>brille</b> grâce au CSS.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout">
+            <span class="lbl">Matériel nécessaire</span>
+            <ul class="plain">
+                <li>Un <b>éditeur de texte</b> sur le poste Windows (Notepad++, VS Code…).</li>
+                <li>Un navigateur et les outils de développement (F12).</li>
+                <li>Une image fournie dans les ressources : <code>photo1.jpg</code>.</li>
+            </ul>
+        </div>
+
+        <div class="callout">
+            <span class="lbl">Créer votre compte rendu</span>
+            <p>Créez dès maintenant votre <b>compte rendu de TP</b>. Il faudra le déposer sur Pronote au format PDF
+                à la fin de la séance. Il participera à l'évaluation.</p>
+        </div>
+    </section>
+
+    <section id="exercice1">
+        <div class="sec-head"><span class="sec-num">03</span>
+            <h2>Exercice 1 — Construire la page imposée</h2><span class="sec-tag">Guidé · 30 min</span>
+        </div>
+        <p><b>Objectif :</b> construire une page HTML en suivant des <b>instructions précises</b>, comme un
+            technicien suit un cahier des charges.<br>Vous créez le fichier <code>club.html</code>, et vous
+            appliquez les instructions <b>dans l'ordre</b>. Après chaque étape : <b>enregistrez</b>,
+            <b>rechargez</b> (<kbd>Ctrl + F5</kbd>), <b>observez</b>.
+        </p>
+
+        <div class="callout">
+            <span class="lbl">Le squelette de départ</span>
+            <p>Dans l'éditeur, créez le fichier <code>club.html</code> et recopiez ce squelette complet :</p>
+            <pre class="tree">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;title&gt;Club réseau&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+
+    &lt;/body&gt;
+&lt;/html&gt;</pre>
+            <p>Tout votre travail de l'exercice 1 se fait <b>entre les balises <code>&lt;body&gt;</code></b>.</p>
+        </div>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Présentation</span>
+                    <label class="tick"><input type="checkbox" data-step="a1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Créez :</p>
+                    <ul class="plain">
+                        <li>une balise <code>&lt;h1&gt;</code> contenant le texte : <b>« Le club réseau du lycée
+                                Chaplin »</b> ;</li>
+                        <li>une balise <code>&lt;p&gt;</code> contenant le texte : <b>« Le club réseau réunit les
+                                élèves passionnés de réseau, de web et d'informatique. »</b></li>
+                    </ul>
+                    <p>Enregistrez, rechargez, observez : le titre est plus grand et en gras.</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Sections et articles</span>
+                    <label class="tick"><input type="checkbox" data-step="a2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Créez :</p>
+                    <ul class="plain">
+                        <li>une balise <code>&lt;section&gt;</code> ;</li>
+                        <li>dans cette section, un <code>&lt;h2&gt;</code> contenant le texte : <b>« Nos
+                                activités »</b> ;</li>
+                        <li>dans la même section, <b>deux</b> balises <code>&lt;article&gt;</code>, chacune
+                            contenant :
+                            <ul class="plain">
+                                <li>un <code>&lt;h3&gt;</code> avec le titre de l'activité ;</li>
+                                <li>un <code>&lt;p&gt;</code> décrivant l'activité en une phrase (rédigée par
+                                    vous).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <ul class="plain collapsible">
+                        <li>Section et article, quelle différence ?
+                            <ul class="plain">
+                                <li><code>&lt;section&gt;</code> = une <b>grande partie</b> de la page, avec son
+                                    titre <code>h2</code>.</li>
+                                <li><code>&lt;article&gt;</code> = un <b>bloc autonome</b> à l'intérieur d'une
+                                    section : il a un sens tout seul (une actualité, une activité…).</li>
+                                <li>Schéma de la hiérarchie : <code>h1</code> (page) → <code>h2</code> (section)
+                                    → <code>h3</code> (article). On ne saute jamais de niveau.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">L'image et le lien de contact</span>
+                    <label class="tick"><input type="checkbox" data-step="a3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Ajoutez :</p>
+                    <ul class="plain">
+                        <li>l'image <a href="Ressources/photo1.jpg" target="_blank"><code>photo1.jpg</code></a>, à placer <b>dans le même dossier</b> que
+                            <code>club.html</code> ;
+                        </li>
+                        <li>une nouvelle section « Nous rejoindre » avec un <code>&lt;h2&gt;</code>, un
+                            <code>&lt;p&gt;</code>, et un lien de contact :
+                        </li>
+                    </ul>
+                    <pre class="tree">&lt;img src="photo1.jpg" alt="Le club en plein dépannage"&gt;
+&lt;p&gt;&lt;a href="mailto:club.ciel@lycee-chaplin.fr"&gt;Écrire au club&lt;/a&gt;&lt;/p&gt;</pre>
+                    <ul class="plain collapsible">
+                        <li>Mon image ne s'affiche pas !
+                            <ul class="plain">
+                                <li>F12 → onglet Réseau → code <b>404</b> = mauvais nom ou mauvais dossier.</li>
+                                <li>Le nom doit être <b>exactement</b> <code>photo1.jpg</code>.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">4</div>
+                <div class="step-head">
+                    <span class="step-title">L'objectif</span>
+                    <label class="tick"><input type="checkbox" data-step="a3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>L'objectif est que votre page ressemble à cette image :</p>
+                    <img src="Ressources/club1.png" alt="Aperçu de la page attendue" class="preview" style="width: 100%; max-width: 600px; border: 3px solid lightgray; padding: 10px; display: flex; justify-content: center; align-items: center; margin: 20px auto;">
+                </div>
+            </li>
+        </ol>
+
+        <div class="callout">
+            <span class="lbl">Point de contrôle n°1</span>
+            <p>Présentez à l'enseignant : la page <code>club.html</code> dans le navigateur et votre code. vous devez pouvoir expliquer à quoi sert chaque balise.</p>
+        </div>
+    </section>
+
+    <section id="exercice2">
+        <div class="sec-head"><span class="sec-num">04</span>
+            <h2>Exercice 2 — Habiller la page</h2><span class="sec-tag">Guidé · 30 min</span>
+        </div>
+        <p><b>Objectif :</b> créer la feuille de style <code>style.css</code> et lui faire appliquer la mise en
+            forme <b>imposée par le sujet</b>.</p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Créer et relier la feuille de style</span>
+                    <label class="tick"><input type="checkbox" data-step="b1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <ol>
+                        <li>Créez un fichier <code>style.css</code> <b>dans le même dossier</b> que
+                            <code>club.html</code>.
+                        </li>
+                        <li>Dans le <code>&lt;head&gt;</code> de la page, reliez la feuille :</li>
+                    </ol>
+                    <pre class="tree">&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+                    <ul class="plain collapsible">
+                        <li>Comment lire une règle CSS ?
+                            <ul class="plain">
+                                <li>Le <b>sélecteur</b> : la balise ciblée (ex. <code>h1</code>).</li>
+                                <li>Une <b>propriété</b> et sa <b>valeur</b>, terminées par un point-virgule :
+                                    <code>color: crimson;</code>.
+                                </li>
+                                <li>Le tout entre accolades <code>{ }</code>. Attention : c'est du CSS, pas du
+                                    HTML — pas de chevrons ici !</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Appliquer le style imposé</span>
+                    <label class="tick"><input type="checkbox" data-step="b2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Pour vous lancer, voici la <b>première règle</b> — recopiez-la dans
+                        <code>style.css</code>, enregistrez, rechargez :
+                    </p>
+                    <pre class="tree">body {
+    font-family: sans-serif;
+}</pre>
+                    <p>Puis réalisez <b>toutes</b> les exigences du tableau ci-dessous. À vous de trouver les
+                        <b>balises à cibler</b> et les <b>valeurs</b> :
+                    </p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Effet attendu sur la page</th>
+                                    <th>Piste</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Le fond de la page entier est <b>gris clair</b>.</td>
+                                    <td><code>body</code>, <code>background-color</code></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Le texte de la page est <b>gris foncé</b>.</td>
+                                    <td><code>body</code>, <code>color</code></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Le titre principal est <b>centré</b> et coloré (la couleur de votre
+                                        choix).</td>
+                                    <td><code>h1</code>, <code>text-align</code>, <code>color</code></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Les titres de sections sont soulignés par un <b>trait</b> sous le
+                                        texte.</td>
+                                    <td><code>h2</code>, <code>border-bottom</code></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Chaque article est une « carte » : <b>fond blanc</b>, <b>bordure
+                                            fine</b>, marges intérieure et extérieure.</td>
+                                    <td><code>article</code>, <code>background-color</code>,
+                                        <code>border</code>, <code>padding</code>, <code>margin</code>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>L'image ne dépasse pas <b>la moitié de la largeur</b> de la page et est
+                                        centrée.</td>
+                                    <td><code>img</code>, <code>width</code> en <code>%</code>,
+                                        <code>display</code>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <br>
+                    <ul class="plain collapsible">
+                        <li>Propriétés utiles
+                            <ul class="plain">
+                                <li>Couleurs : <code>color</code> (texte), <code>background-color</code> (fond) —
+                                    noms (<code>crimson</code>) ou codes (<code>#f0f4fb</code>).</li>
+                                <li>Texte : <code>font-family</code>, <code>font-size</code>,
+                                    <code>text-align</code>.
+                                </li>
+                                <li>Boîte : <code>border</code> (bordure), <code>padding</code> (marge
+                                    <b>intérieure</b>), <code>margin</code></b> (marge <b>extérieure</b>).</li>
+                            </ul>
+                        </li>
+                        <li>Ma page a perdu son style !
+                            <ul class="plain">
+                                <li>F12 → onglet Réseau : <code>style.css</code> doit apparaître avec un code
+                                    <b>200</b>. Si <b>404</b> : mauvais nom ou mauvais dossier (même règle que
+                                    pour les images).
+                                </li>
+                                <li>Vérifiez que la balise <code>&lt;link&gt;</code> est bien dans le
+                                    <code>&lt;head&gt;</code>.
+                                </li>
+                            </ul>
+                        </li>
+                        <li>Comment travailler proprement
+                            <ul class="plain">
+                                <li><b>Une règle à la fois</b> : on écrit, on enregistre, on recharge, on
+                                    observe.</li>
+                                <li>Dans F12 → Elements → Styles : testez des valeurs <b>en direct</b> sans
+                                    éditer le fichier, puis recopiez-les.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">Un style sur mesure : la classe</span>
+                    <label class="tick"><input type="checkbox" data-step="b3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Nouveau besoin : le titre « Nous rejoindre » doit être <b>le seul</b> <code>h2</code> en
+                        orange. La règle <code>h2 { … }</code> touche <b>tous</b> les <code>h2</code>… la
+                        solution : une <b>classe</b>, un nom posé sur une balise pour la repérer :</p>
+                    <pre class="tree">&lt;!-- dans club.html, sur le h2 concerné --&gt;
+&lt;h2 class="important"&gt;Nous rejoindre&lt;/h2&gt;</pre>
+                    <pre class="tree">/* dans style.css : un point devant le nom de la classe */
+.important {
+    color: darkorange;
+}</pre>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">5</div>
+                <div class="step-head">
+                    <span class="step-title">L'objectif</span>
+                    <label class="tick"><input type="checkbox" data-step="a3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>L'objectif est que votre page ressemble à cette image :</p>
+                    <img src="Ressources/club2.png" alt="Aperçu de la page attendue" class="preview" style="width: 100%; max-width: 600px; border: 3px solid lightgray; padding: 10px; display: flex; justify-content: center; align-items: center; margin: 20px auto;">
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section id="exercice3">
+        <div class="sec-head"><span class="sec-num">05</span>
+            <h2>Exercice 3 — Mission : votre page « passions »</h2><span class="sec-tag">Autonome · 55 min</span>
+        </div>
+        <div class="callout">
+            <span class="lbl">Le brief</span>
+            <p>« Nous souhaitons créer un site web pour présenter les passions des élèves du lycée avec des pages réalisées par les élèves : chaque page
+                présente <b>une de vos passions</b> (sport, musique, jeu vidéo,  série…). La page doit être bien structurée et agréable à lire. »</p>
+            <p><b>C'est un livrable</b> : cette page sera ramassée et évaluée. Aucun code n'est fourni —
+                vous avez tout ce qu'il faut dans les exercices 1 et 2.</p>
+        </div>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Étape A — Structurer la page (25 min)</span>
+                    <label class="tick"><input type="checkbox" data-step="c1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Créez le fichier <code>passion.html</code> (même squelette que l'exercice 1). Votre page
+                        doit contenir <b>au minimum</b> :</p>
+                    <div class="tw">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Exigence de structure</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Un <code>&lt;h1&gt;</code> : le nom de votre passion.</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Un paragraphe de présentation (rédigé <b>par vous</b>, pas copié
+                                        d'internet).</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Une section avec <b>au moins deux articles</b> (ex. : pourquoi vous aimez
+                                        ça, vos débuts, un souvenir marquant…).</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Un <b>tableau</b> : qui compare les points positifs et négatifs de votre passion. A vous de découvrir, comment faire un tableau !</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Une <b>liste</b> : au moins trois <code>&lt;li&gt;</code> (vos morceaux,
+                                        vos joueurs, vos recettes préférés…). A vous de découvrir !</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>Une <b>image</b> enregistrée par vous (nom simple, sans espaces ni
+                                        accents).</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Un <b>pied de page</b> <code>&lt;footer&gt;</code> avec votre prénom et
+                                        votre classe.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Étape B — La mettre en forme (20 min)</span>
+                    <label class="tick"><input type="checkbox" data-step="c2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Créez votre propre feuille <code>style-passion.css</code>, reliez-la à
+                        <code>passion.html</code>, et réalisez <b>au minimum</b> :
+                    </p>
+                    <ul class="plain">
+                        <li>un <b>fond de page</b> et une <b>couleur de texte</b> qui vont ensemble ;</li>
+                        <li>une <b>police de caractère</b> choisie pour toute la page ;</li>
+                        <li>vos articles en « cartes » (fond, bordure, marges) ;</li>
+                        <li><b>au moins une classe</b> utilisée pour un élément précis, avec un commentaire dans
+                            le CSS qui explique son rôle.</li>
+                    </ul>
+                    <ul class="plain collapsible">
+                        <li>Comment bien choisir ses couleurs ?
+                            <ul class="plain">
+                                <li>Règle pro : fond clair → texte sombre, ou l'inverse. Jamais deux couleurs
+                                    proches (texte illisible = page inutile).</li>
+                                <li>Testez dans F12 → Elements → Styles avant d'écrire dans le fichier.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">Étape C — Relier les deux pages (10 min)</span>
+                    <label class="tick"><input type="checkbox" data-step="c3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Dans <code>club.html</code>, ajoutez un <b>lien</b> vers votre page passion (et un lien
+                        retour dans <code>passion.html</code>) :</p>
+                    <pre
+                        class="tree">&lt;p&gt;&lt;a href="passion.html"&gt;Découvrir ma passion&lt;/a&gt;&lt;/p&gt;</pre>
+                    <p>Puis vérifiez, dans le navigateur :</p>
+                    <ul class="plain">
+                        <li>les deux pages s'affichent <b>avec leur style</b> ;</li>
+                        <li>le lien fonctionne <b>dans les deux sens</b>.</li>
+                    </ul>
+                </div>
+            </li>
+        </ol>
+
+        <div class="callout">
+            <span class="lbl">Point de contrôle n°2 — fin de TP</span>
+            <p>Présentez à l'enseignant : votre page passion avec sa feuille <code>style-passion.css</code>
+                ouverte dans l'éditeur, le lien entre les deux pages qui fonctionne.</p>
+        </div>
+    </section>
+
+    <section id="livrables">
+        <div class="sec-head"><span class="sec-num">06</span>
+            <h2>Ce que je dois rendre</h2><span class="sec-tag">Checklist</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">✓</div>
+                <div class="step-head">
+                    <span class="step-title">Les fichiers de votre site</span>
+                    <label class="tick"><input type="checkbox" data-step="r2"><span>Rendu</span></label>
+                </div>
+                <div class="step-body">
+                    <ul class="plain">
+                        <li><code>club.html</code> structuré (exercice 1) et le style (exercice 2).</li>
+                        <li><code>passion.html</code> : les exigences de structure + la mise en forme exigée
+                            (exercice 3).</li>
+                        <li>Le lien entre les deux pages fonctionne, <b>avec le style</b>.</li>
+                    </ul>
+                </div>
+            </li>
+        </ol>
+        <br>
+        <ul class="plain collapsible">
+            <li>Comment faire une archive .zip ?
+                <ul class="plain">
+                    <li>Dans l'explorateur Windows, sélectionnez tous les fichiers et dossiers de votre site
+                        (Ctrl + A).</li>
+                    <li>Clic droit → <b>Envoyer vers</b> → <b>Dossier compressé</b>.</li>
+                    <li>Renommez le fichier .zip avec votre nom et prénom.</li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+    <section id="evaluation">
+        <div class="sec-head"><span class="sec-num">07</span>
+            <h2>Comment vous êtes évalué</h2><span class="sec-tag">Formative</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Réussite</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Structure correcte</b></td>
+                        <td>La bonne balise pour le bon contenu, hiérarchie des titres cohérente, exigences de
+                            l'exercice 1 toutes respectées.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Séparation des rôles</b></td>
+                        <td>Aucune mise en forme dans le HTML : tout le style vit dans les fichiers
+                            <code>.css</code>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><b>Page passion autonome</b></td>
+                        <td>Les 6 exigences de structure et la mise en forme exigée sont là, avec des textes
+                            rédigés par vous.</td>
+                    </tr>
+                    <tr>
+                        <td><b>CSS lu et compris</b></td>
+                        <td>Vous savez expliquer chaque règle : sélecteur, propriétés, ce que ça change à
+                            l'écran.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Fichiers complets et rendus</b></td>
+                        <td>Les deux pages, leurs styles et les images livrés, avec les liens qui fonctionnent.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="lexique">
+        <div class="sec-head"><span class="sec-num">08</span>
+            <h2>Lexique</h2><span class="sec-tag">Vocabulaire</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mot</th>
+                        <th>Définition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>HTML</b></td>
+                        <td>Langage de structure : les balises décrivent la nature du contenu.</td>
+                    </tr>
+                    <tr>
+                        <td><b>CSS</b></td>
+                        <td>Langage de style : les règles décrivent l'apparence du contenu ciblé.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Règle CSS</b></td>
+                        <td>Sélecteur + propriétés entre accolades : <code>h1 { color: crimson; }</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Sélecteur</b></td>
+                        <td>Ce que la règle cible : une balise (<code>h2</code>) ou une classe
+                            (<code>.important</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Classe</b></td>
+                        <td>Étiquette posée sur une balise (<code>class="important"</code>) pour la cibler en
+                            CSS, indépendamment de son type.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Propriété / valeur</b></td>
+                        <td>Ce que l'on règle et comment : <code>color: crimson;</code> (toujours un
+                            point-virgule).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Feuille de style</b></td>
+                        <td>Fichier <code>.css</code> relié à la page par <code>&lt;link&gt;</code> dans le
+                            <code>head</code>. Réutilisable sur toutes les pages du site.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><b>Section / Article</b></td>
+                        <td><code>section</code> : grande partie de la page ; <code>article</code> : bloc autonome
+                            dans une section, qui a un sens tout seul.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Boîte (box)</b></td>
+                        <td>Tout élément affiché est une boîte : contenu, <code>padding</code> (marge intérieure),
+                            <code>border</code>, <code>margin</code> (marge extérieure).
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>1ʳᵉ Bac Pro CIEL — Séquence Web — Lycée Charlie Chaplin</strong></p>
+        <p>Cours et TP par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+        <p>Prochaine mission : animer sa page avec JavaScript</p>
+    </footer>
+</body>
+
+</html>

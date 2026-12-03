@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Web — Les essentiels du web : HTML, CSS et un premier programme</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: true });</script>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+</head>
+
+<body>
+    <div class="wrap">
+        <!-- En-tête -->
+        <header class="hero">
+            <div class="eyebrow">Cours — Séquence Web · Séance 6</div>
+            <h1>Les essentiels du web : HTML, CSS et un premier programme</h1>
+            <p class="lede">
+                Trois langages, trois rôles : le <b>HTML</b> dit ce qu'il y a, le <b>CSS</b> à quoi ça ressemble,
+                le <b>JavaScript</b> ce que ça fait. Ce cours rassemble les éléments à connaître pour structurer
+                une page, la mettre en forme et y insérer un premier programme.
+            </p>
+            <div class="chips">
+                <span class="chip">Première Bac Pro CIEL</span>
+                <span class="chip">Référence pour le TP « Animer sa page »</span>
+            </div>
+        </header>
+
+        <!-- Trois langages -->
+        <section id="trois-langages">
+            <div class="sec-head"><span class="sec-num">01</span>
+                <h2>Trois langages, trois questions</h2><span class="sec-tag">Fondamentaux</span>
+            </div>
+            <div class="col">
+                <p>Chaque langue du web répond à une question précise. Le réflexe du développeur : avant
+                    d'écrire, se demander <b>quel langage est concerné</b>.</p>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Langage</th>
+                                <th>Question</th>
+                                <th>Exemple</th>
+                                <th>Vit où ?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>HTML</b></td>
+                                <td>« Qu'est-ce qu'il y a ? »</td>
+                                <td><code>&lt;h1&gt;Espace membre&lt;/h1&gt;</code></td>
+                                <td><code>page.html</code></td>
+                            </tr>
+                            <tr>
+                                <td><b>CSS</b></td>
+                                <td>« À quoi ça ressemble ? »</td>
+                                <td><code>h1 { color: navy; }</code></td>
+                                <td><code>style.css</code></td>
+                            </tr>
+                            <tr>
+                                <td><b>JavaScript</b></td>
+                                <td>« Que fait-on au clic ? »</td>
+                                <td><code>function verifierConnexion() { … }</code></td>
+                                <td><code>script.js</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <span class="lbl">La métaphore de la maison</span>
+                    <p>Le <b>HTML</b> est les murs et les pièces, le <b>CSS</b> la peinture et la décoration, le
+                        <b>JavaScript</b> l'électricité et les interrupteurs. On ne peint pas un mur avec de
+                        l'électricité : chaque langage reste dans son fichier, et des <b>liens</b> les relient.
+                    </p>
+                </div>
+                <div class="mermaid">
+                    flowchart LR
+                    A[page.html<br>la structure] -- "
+                </div >
+                            <p><em>Trois fichiers, deux liens : c'est toute l'architecture d'une page web moderne.</em></p>
+            </div >
+        </section >
+
+        <!-- Structurer -->
+        <section id="structurer">
+            <div class="sec-head"><span class="sec-num">02</span><h2>Structurer : le bon bloc pour le bon contenu</h2><span class="sec-tag">HTML</span></div>
+            <div class="col">
+                <p>Le HTML ne calcule pas : il <b>décrit</b>. Chaque contenu a <b>une</b> balise adaptée. Choisir
+                    la bonne, c'est la compétence n°1 : le CSS comme le JavaScript s'appuient dessus.</p>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Rendu / usage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>&lt;h1&gt;…&lt;/h1&gt;</code></td>
+                                <td>Le titre principal de la page (un seul, toujours en premier).</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;h2&gt;…&lt;/h2&gt;</code></td>
+                                <td>Le titre d'une grande partie de la page.</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;h3&gt;…&lt;/h3&gt;</code></td>
+                                <td>Le titre d'un bloc à l'intérieur d'une partie.</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;p&gt;…&lt;/p&gt;</code></td>
+                                <td>Un paragraphe de texte.</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;section&gt;…&lt;/section&gt;</code></td>
+                                <td>Une grande partie thématique, avec son titre <code>h2</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;article&gt;…&lt;/article&gt;</code></td>
+                                <td>Un bloc <b>autonome</b> dans une section : une fiche, une carte, une actualité.</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;header&gt;</code> / <code>&lt;footer&gt;</code></td>
+                                <td>Bandeau d'en-tête de la page / pied de page.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <span class="lbl">Section ou article ? La règle de décision</span>
+                    <p><b>Section</b> = le chapitre (une seule fois par grand thème). <b>Article</b> = l'un des
+                        éléments du chapitre (autant de fois qu'il y a d'éléments autonomes). Trois fiches
+                        matériel dans la partie « Inventaire » : <b>1 section, 3 articles</b>.</p>
+                </div>
+                <div class="callout">
+                    <span class="lbl">La hiérarchie des titres</span>
+                    <p><code>h1</code> (la page) → <code>h2</code> (les parties) → <code>h3</code> (les blocs).
+                        On ne saute jamais de niveau, et l'ordre des balises suit l'ordre de lecture : le
+                        navigateur construit la page <b>dans l'ordre du code</b>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mettre en forme -->
+        <section id="mettre-en-forme">
+            <div class="sec-head"><span class="sec-num">03</span><h2>Mettre en forme : la règle CSS</h2><span class="sec-tag">CSS</span></div>
+            <div class="col">
+                <p>Une feuille de style ne contient <b>que</b> des règles, de la forme :</p>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Lecture</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>h2 { color: darkblue; }</code></td>
+                                <td>« Toutes les balises <code>h2</code>, ta couleur prend la valeur
+                                    <i>darkblue</i>. » Sélecteur <code>h2</code>, propriété <code>color</code>,
+                                    valeur <code>darkblue</code>, point-virgule obligatoire.</td>
+                            </tr>
+                            <tr>
+                                <td><code>.carte { background: white; }</code></td>
+                                <td>« Toutes les balises portant la <b>classe</b> <code>carte</code>
+                                    (<code>class="carte"</code>) ont un fond blanc. »</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <span class="lbl">Balise ou classe ?</span>
+                    <p>Sélecteur de <b>balise</b> (<code>article { … }</code>) : toutes les occurrences, pour
+                        l'allure générale. Sélecteur de <b>classe</b> (<code>.important { … }</code>) : seulement
+                        les balises étiquetées, pour les exceptions. La classe se pose dans le HTML
+                        (<code>class="important"</code>), le point n'existe qu'en CSS.</p>
+                </div>
+                <h3>Mémo — les propriétés pour une mise en forme simple</h3>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>On veut régler…</th>
+                                <th>Propriété(s)</th>
+                                <th>Exemple</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>La couleur du texte</td>
+                                <td><code>color</code></td>
+                                <td><code>color: #222;</code></td>
+                            </tr>
+                            <tr>
+                                <td>La couleur de fond</td>
+                                <td><code>background-color</code></td>
+                                <td><code>background-color: #eef4ff;</code></td>
+                            </tr>
+                            <tr>
+                                <td>La police</td>
+                                <td><code>font-family</code> (sécurisées par des virgules)</td>
+                                <td><code>font-family: Verdana, Arial, sans-serif;</code></td>
+                            </tr>
+                            <tr>
+                                <td>La taille du texte</td>
+                                <td><code>font-size</code></td>
+                                <td><code>font-size: 24px;</code></td>
+                            </tr>
+                            <tr>
+                                <td>Le centrage du texte</td>
+                                <td><code>text-align</code></td>
+                                <td><code>text-align: center;</code></td>
+                            </tr>
+                            <tr>
+                                <td>La bordure d'un bloc</td>
+                                <td><code>border</code> (épaisseur + style + couleur)</td>
+                                <td><code>border: 1px solid gray;</code></td>
+                            </tr>
+                            <tr>
+                                <td>Les coins arrondis</td>
+                                <td><code>border-radius</code></td>
+                                <td><code>border-radius: 8px;</code></td>
+                            </tr>
+                            <tr>
+                                <td>L'espace <b>dans</b> le bloc</td>
+                                <td><code>padding</code></td>
+                                <td><code>padding: 15px;</code></td>
+                            </tr>
+                            <tr>
+                                <td>L'espace <b>autour</b> du bloc</td>
+                                <td><code>margin</code></td>
+                                <td><code>margin: 30px;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <span class="lbl">🧠 Le piège à ne pas oublier</span>
+                    <p><code>padding</code> agit à l'<b>intérieur</b> de la bordure, <code>margin</code> à
+                        l'<b>extérieur</b>. Et les couleurs s'écrivent en anglais (<code>white</code>) ou en
+                        hexadécimal <code>#rrggbb</code> : deux chiffres par canal, rouge, vert, bleu, de 00 à
+                        FF.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animer -->
+        <section id="animer">
+            <div class="sec-head"><span class="sec-num">04</span><h2>Animer : le web devient programmatique</h2><span class="sec-tag">JavaScript</span></div>
+            <div class="col">
+                <p>HTML et CSS <b>décrivent</b> ; JavaScript <b>agit</b>. C'est un langage de programmation : le
+                    navigateur <b>exécute</b> ses instructions, dans l'ordre, et peut modifier la page en
+                    réaction aux actions de l'utilisateur.</p>
+                <h3>Les quatre notions à reconnaître dans un programme</h3>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Notion</th>
+                                <th>À quoi on la reconnaît</th>
+                                <th>Exemple</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><b>Variable</b></td>
+                                <td>Un nom qui mémorise une information.</td>
+                                <td><code>const LOGIN = "ciel";</code></td>
+                            </tr>
+                            <tr>
+                                <td><b>Condition</b></td>
+                                <td><code>if</code> : on exécute seulement si le test est vrai.</td>
+                                <td><code>if (mdpSaisi === MOT_DE_PASSE) { … }</code></td>
+                            </tr>
+                            <tr>
+                                <td><b>Fonction</b></td>
+                                <td>Un bloc de code nommé, exécuté quand on l'appelle.</td>
+                                <td><code>function verifierConnexion() { … }</code></td>
+                            </tr>
+                            <tr>
+                                <td><b>Événement</b></td>
+                                <td>L'action de l'utilisateur qui déclenche la fonction.</td>
+                                <td><code>&lt;button onclick="verifierConnexion()"&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Lire un petit programme : le login</h3>
+                <pre class="tree">const LOGIN = "ciel";
+const MOT_DE_PASSE = "chaplin";
+
+function verifierConnexion() {
+    const loginSaisi = document.getElementById("champ-login").value;
+    const mdpSaisi = document.getElementById("champ-mdp").value;
+    const zoneMessage = document.getElementById("message");
+
+    if (loginSaisi === LOGIN &amp;&amp; mdpSaisi === MOT_DE_PASSE) {
+        zoneMessage.textContent = MESSAGE_OK;
+        zoneMessage.style.color = "green";
+    } else {
+        zoneMessage.textContent = MESSAGE_ERREUR;
+        zoneMessage.style.color = "red";
+    }
+}</pre>
+                <div class="callout">
+                    <span class="lbl">🔎 Lecture du code, ligne par ligne</span>
+                    <ul>
+                        <li><code>const LOGIN = "ciel";</code> — deux variables : le programme mémorise les
+                            identifiants attendus.</li>
+                        <li><code>document.getElementById("champ-login").value</code> — il va chercher dans la
+                            page HTML (<b>le DOM</b>) la balise d'<code>id</code> <code>champ-login</code> et
+                            récupère <b>ce que l'utilisateur a tapé</b>.</li>
+                        <li><code>if (loginSaisi === LOGIN &amp;&amp; …)</code> — le test : les trois signes
+                            <code>===</code> comparent, <code>&amp;&amp;</code> signifie « et » : les deux
+                            conditions doivent être vraies.</li>
+                        <li><code>zoneMessage.textContent = MESSAGE_OK;</code> — si le test est vrai, le
+                            programme <b>modifie la page</b> : le texte de la zone message change. C'est le
+                            navigateur qui réaffiche : <b>le JS décide, la page affiche</b>.</li>
+                    </ul>
+                </div>
+                <div class="mermaid">
+                    flowchart TD
+                        U[Utilisateur<br>tape login + mdp] -->|clique sur le bouton| E[Événement onclick<br>déclenche la fonction]
+                        E --> R[Le programme lit<br>les champs de la page]
+                        R --> T{Condition :<br>identifiants corrects ?}
+                        T -- vrai --> M1[Message de bienvenue<br>en vert]
+                        T -- faux --> M2[Message d'erreur<br>en rouge]
+                        M1 --> P[La page se met à jour<br>sans rechargement]
+                        M2 --> P
+                </div>
+                <p><em>Le trajet d'un clic : événement → fonction → lecture du DOM → condition → modification de
+                    la page.</em></p>
+                <div class="callout">
+                    <span class="lbl">Où s'affichent les erreurs ?</span>
+                    <p>Une page qui « ne fait rien », c'est souvent une erreur JavaScript : <kbd>F12</kbd> →
+                        onglet <b>Console</b>. Une faute de frappe, un <code>;</code> ou une accolade manquante,
+                        et le programme s'arrête. La console est au JavaScript ce que l'onglet Réseau est au
+                        HTML.</p>
+                </div>
+                <div class="callout">
+                    <span class="lbl">JS + CSS : le duo du mode sombre</span>
+                    <p><code>document.body.classList.toggle("sombre")</code> ajoute ou retire la classe
+                        <code>sombre</code> au <code>body</code> ; la règle CSS <code>.sombre { … }</code> fait
+                        le reste. Le JavaScript <b>décide</b>, le CSS <b>affiche</b> : c'est la séparation des
+                        rôles jusque dans l'animation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mémos -->
+        <section id="memos">
+            <div class="sec-head"><span class="sec-num">05</span><h2>Mémos de fin de séance</h2><span class="sec-tag">Mémorisation</span></div>
+            <div class="col">
+                <h3>📌 Mémo 1 — Les blocs pour présenter un contenu</h3>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Je veux présenter…</th>
+                                <th>La balise</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Le titre de toute la page</td>
+                                <td><code>&lt;h1&gt;</code> (un seul)</td>
+                            </tr>
+                            <tr>
+                                <td>Le titre d'une grande partie</td>
+                                <td><code>&lt;h2&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td>Le titre d'un bloc dans une partie</td>
+                                <td><code>&lt;h3&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td>Du texte courant</td>
+                                <td><code>&lt;p&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td>Une grande partie thématique</td>
+                                <td><code>&lt;section&gt;</code></td>
+                            </tr>
+                            <tr>
+                                <td>Un bloc autonome dans une partie</td>
+                                <td><code>&lt;article&gt;</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>📌 Mémo 2 — Les questions à se poser avant d'écrire</h3>
+                <div class="tw">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Je veux…</th>
+                                <th>Langage</th>
+                                <th>Fichier</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ajouter du contenu</td>
+                                <td>HTML</td>
+                                <td><code>page.html</code></td>
+                            </tr>
+                            <tr>
+                                <td>Changer l'apparence</td>
+                                <td>CSS</td>
+                                <td><code>style.css</code></td>
+                            </tr>
+                            <tr>
+                                <td>Réagir à un clic</td>
+                                <td>JavaScript</td>
+                                <td><code>script.js</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout">
+                    <span class="lbl">📋 L'essentiel en une phrase</span>
+                    <p>Le <b>HTML</b> structure la page avec les bons blocs (<code>h1/h2/h3</code>,
+                        <code>p</code>, <code>section</code>, <code>article</code>), le <b>CSS</b> la met en
+                        forme (<code>sélecteur { propriété: valeur; }</code>), le <b>JavaScript</b> l'anime
+                        (variable, condition, fonction, événement) — et c'est en réaction à un clic que le
+                        programme lit et modifie la page.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>1ʳᵉ Bac Pro CIEL — Séquence Web — Lycée Charlie Chaplin</strong></p>
+            <p>Cours et TP par <strong>Tanguy Signoret</strong> | <a href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+            <p>Séquence : le web — structure de l'internet, serveur local et page statique</p>
+        </footer>
+    </div>
+</body>
+</html>
