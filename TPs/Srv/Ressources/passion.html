@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Le badminton</title>
+
+    <!-- Dans le TP, ce CSS vit dans le fichier style-passion.css relié au head par :
+         <link rel="stylesheet" href="style-passion.css">
+         Il est intégré ici uniquement pour visualiser le rendu en un seul fichier. -->
+    <style>
+        /* Fond de page et couleur de texte qui vont ensemble */
+        body {
+            font-family: "Trebuchet MS", sans-serif;
+            background-color: #eef7ee;
+            color: #2b3a2b;
+        }
+
+        /* Les articles en cartes */
+        article {
+            background-color: white;
+            border: 2px solid #4e8a4e;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        /* Classe utilisée pour un élément précis : le seul titre "en vedette" */
+        .vedette {
+            color: #1e6b1e;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9em;
+            border-top: 1px solid #4e8a4e;
+            margin-top: 30px;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Exigence 1 et 2 : le h1 et le paragraphe de présentation -->
+    <h1 class="vedette">Le badminton</h1>
+    <p>Je pratique le badminton depuis la 5ᵉ : un sport ultra-rapide, où le volant peut dépasser
+        300 km/h, et où il faut à la fois des réflexes et un vrai sens du placement.</p>
+
+    <!-- Exigence 3 : une section avec deux articles -->
+    <section>
+        <h2>Pourquoi j'aime ce sport</h2>
+        <article>
+            <h3>La vitesse</h3>
+            <p>Chaque échange est une négociation : feinter, accélérer, faire tomber le volant juste
+                derrière le filet. Une seconde d'inattention et le point est perdu.</p>
+        </article>
+        <article>
+            <h3>Le double</h3>
+            <p>En double, on ne joue jamais seul : il faut couvrir son camarade, communiquer, se faire
+                confiance. C'est ce que je préfère.</p>
+        </article>
+    </section>
+
+    <!-- Exigence 4 : une liste -->
+    <section>
+        <h2>Mes trois tournois préférés</h2>
+        <ul>
+            <li>Les Internationaux de France (Paris)</li>
+            <li>L'Open d'Angleterre (Birmingham)</li>
+            <li>Les Championnats du monde</li>
+        </ul>
+    </section>
+
+    <!-- Exigence 5 : une image -->
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360'%3E%3Crect width='640' height='360' fill='%23dcefe0'/%3E%3Ctext x='320' y='185' font-family='sans-serif' font-size='24' fill='%23335533' text-anchor='middle'%3Emon-coequipier.jpg%3C/text%3E%3C/svg%3E"
+        alt="Mon coéquipier et moi avant un match">
+
+    <!-- Exigence 6 : le pied de page -->
+    <footer>
+        <p>Léa — 1ʳᵉ Bac Pro CIEL</p>
+    </footer>
+</body>
+
+</html>
