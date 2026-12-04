@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche mémo — Installer et lancer un serveur web</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+</head>
+
+<body>
+    <header class="hero col">
+        <div class="eyebrow">Séquence Web — Fiche mémo</div>
+        <h1>Installer et lancer un serveur web</h1>
+        <p class="lede">Les commandes, dans l'ordre, pour installer le serveur, publier une page et la tester.
+            À garder sous la main pendant toute la séquence.</p>
+
+        <div class="chips">
+            <span class="chip">VM Debian / Ubuntu</span>
+            <span class="chip">Apache2</span>
+            <span class="chip">Port 80</span>
+        </div>
+    </header>
+
+    <section id="etape1">
+        <div class="sec-head"><span class="sec-num">01</span>
+            <h2>Installer le serveur</h2><span class="sec-tag">3 commandes</span>
+        </div>
+        <p>Dans le terminal de la VM, dans cet ordre :</p>
+        <pre class="tree">sudo apt update
+sudo apt install apache2
+systemctl status apache2</pre>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Commande</th>
+                        <th>À quoi elle sert</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>sudo apt update</code></td>
+                        <td>Mettre à jour la liste des logiciels disponibles.</td>
+                    </tr>
+                    <tr>
+                        <td><code>sudo apt install apache2</code></td>
+                        <td>Installer le serveur web. Il démarre tout seul à la fin de l'installation.</td>
+                    </tr>
+                    <tr>
+                        <td><code>systemctl status apache2</code></td>
+                        <td>Vérifier qu'il tourne : il faut lire <b>« active (running) »</b>.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">Si le pare-feu est actif (<code>sudo ufw status</code> liste des règles), ouvrir le port
+            web : <code>sudo ufw allow 80/tcp</code>. S'il répond « inactive », rien à faire.</p>
+    </section>
+
+    <section id="etape2">
+        <div class="sec-head"><span class="sec-num">02</span>
+            <h2>Vérifier qu'il écoute</h2><span class="sec-tag">1 commande</span>
+        </div>
+        <pre class="tree">ss -tlnp</pre>
+        <p>Dans la liste affichée, il doit y avoir une ligne avec <b>le port 80</b> et le programme
+            <code>apache2</code>. Cette ligne prouve que le serveur attend des visiteurs.
+        </p>
+        <p>Pour connaître l'adresse à donner aux visiteurs :</p>
+        <pre class="tree">ip a</pre>
+        <p>Recopiez l'adresse <code>inet</code> de la carte réseau (ex. <code>172.20.10.5</code>). C'est
+            l'adresse de votre serveur.</p>
+    </section>
+
+    <section id="etape3">
+        <div class="sec-head"><span class="sec-num">03</span>
+            <h2>Publier une page</h2><span class="sec-tag">2 commandes</span>
+        </div>
+        <p>Les pages servies vivent dans le dossier <b>/var/www/html</b> :</p>
+        <pre class="tree">sudo rm /var/www/html/index.html
+sudo nano /var/www/html/index.html</pre>
+        <p>La première supprime la page par défaut, la seconde crée la vôtre. Contenu minimal à écrire dans
+            nano :</p>
+        <pre class="tree">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Mon serveur&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Ça marche !&lt;/h1&gt;
+    &lt;p&gt;Page servie par mon serveur Apache2.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+        <p>Enregistrez (<kbd>Ctrl + O</kbd>, puis Entrée) et quittez (<kbd>Ctrl + X</kbd>).</p>
+        <p class="note">Pour déposer d'autres fichiers (images, autres pages), c'est le même dossier :
+            <code>/var/www/html</code>.
+        </p>
+    </section>
+
+    <section id="etape4">
+        <div class="sec-head"><span class="sec-num">04</span>
+            <h2>Tester</h2><span class="sec-tag">2 tests</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test</th>
+                        <th>Où ?</th>
+                        <th>Réussi si…</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>http://localhost</code></td>
+                        <td>Navigateur de la VM</td>
+                        <td>Votre page s'affiche (et non la page par défaut d'Apache).</td>
+                    </tr>
+                    <tr>
+                        <td><code>http://IP_de_la_VM</code></td>
+                        <td>Navigateur d'un <b>autre poste</b></td>
+                        <td>Votre page s'affiche aussi là : le serveur est joignable sur le réseau.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Si ça ne marche pas : les 3 niveaux à vérifier, dans l'ordre</h3>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Niveau</th>
+                        <th>Vérifier</th>
+                        <th>Commande</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1 — Le service</td>
+                        <td>Apache tourne, il écoute sur le port 80</td>
+                        <td><code>systemctl status apache2</code>, <code>ss -tlnp</code></td>
+                    </tr>
+                    <tr>
+                        <td>2 — Le pare-feu</td>
+                        <td>Le port 80 est autorisé</td>
+                        <td><code>sudo ufw status</code></td>
+                    </tr>
+                    <tr>
+                        <td>3 — Le réseau</td>
+                        <td>Le poste client atteint la VM</td>
+                        <td><code>ping IP_de_la_VM</code> (depuis le client)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="note">On s'arrête au niveau qui montre le problème, on le répare, et on reteste.</p>
+    </section>
+
+    <section id="memo">
+        <div class="sec-head"><span class="sec-num">05</span>
+            <h2>Mémo complet</h2><span class="sec-tag">À recopier</span>
+        </div>
+        <pre class="tree">sudo apt update                          # 1. mettre à jour le catalogue
+sudo apt install apache2                  # 2. installer le serveur
+systemctl status apache2                   # 3. vérifier qu'il tourne
+ss -tlnp                                   # 4. vérifier qu'il écoute sur le port 80
+sudo ufw allow 80/tcp                      # 5. ouvrir le port (si pare-feu actif)
+sudo rm /var/www/html/index.html          # 6. supprimer la page par défaut
+sudo nano /var/www/html/index.html        # 7. écrire sa page
+ip a                                      # 8. connaître son adresse IP
+# 9. tester : http://localhost (VM) puis http://IP_de_la_VM (autre poste)</pre>
+    </section>
+
+    <footer>
+        <p><strong>1ʳᵉ Bac Pro CIEL — Séquence Web — Lycée Charlie Chaplin</strong></p>
+        <p>Cours et TP par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+    </footer>
+</body>
+
+</html>
