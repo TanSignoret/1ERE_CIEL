@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP CIEL — Mission client : la page web de l'entreprise</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const listItems = document.querySelectorAll('ul.plain > li');
+            listItems.forEach(item => {
+                if (item.querySelector('ul')) {
+                    item.addEventListener('click', function (e) {
+                        if (e.target.tagName === 'A' || e.target.tagName === 'INPUT') return;
+                        this.classList.toggle('active');
+                    });
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <header class="hero col">
+        <div class="eyebrow">Séquence Web — Mission cliente</div>
+        <h1>Mission client : livrer la page web de l'entreprise</h1>
+
+        <div class="chips">
+            <span class="chip">1RE Bac Pro CIEL</span>
+            <span class="chip">Durée : 2 h</span>
+            <span class="chip">HTML · CSS</span>
+        </div>
+    </header>
+
+    <section id="brief">
+        <div class="sec-head"><span class="sec-num">01</span>
+            <h2>Le brief client</h2><span class="sec-tag">Contexte pro</span>
+        </div>
+        <div class="callout">
+            <span class="lbl">La demande de M. Diallo</span>
+            <p>« Bonjour, je suis M. Diallo, gérant de <b>Brelec Informatique</b>, une petite entreprise
+                d'assistance informatique : nous <b>dépannons les ordinateurs à domicile</b> et nous
+                <b>formons les débutants</b>. Mon site est vide, il me faut une <b>page de présentation
+                    claire</b> : mon entreprise, mes deux services, mes horaires et mes tarifs. Je veux une page
+                <b>lisible et sérieuse</b>, avec un titre, des sections bien détachées, et un pied de page qui
+                dit qui a fait le travail. Et une condition non négociable : que le futur stagiaire puisse
+                retrouver le <b>portail de l'ENT</b> depuis ma page. Livraison en fin de séance ! »
+            </p>
+        </div>
+
+        <h3>Ce que le client exige — la structure</h3>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Exigence</th>
+                        <th>Balise(s) attendue(s)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Un <b>titre principal</b> : le nom de l'entreprise</td>
+                        <td><code>&lt;h1&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Une <b>section « Nos services »</b> avec un titre de section</td>
+                        <td><code>&lt;section&gt;</code> + <code>&lt;h2&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Dans cette section, <b>deux articles</b>, chacun avec un titre et un paragraphe</td>
+                        <td>2 × (<code>&lt;article&gt;</code> + <code>&lt;h3&gt;</code> + <code>&lt;p&gt;</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Dans cette section, <b>une image</b> (photo fournie)</td>
+                        <td><code>&lt;img&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Une <b>seconde section « Infos pratiques »</b> avec un titre de section et
+                            <b>deux articles</b> (titre + paragraphe)
+                        </td>
+                        <td><code>&lt;section&gt;</code> + <code>&lt;h2&gt;</code> + 2 ×
+                            (<code>&lt;article&gt;</code> + <code>&lt;h3&gt;</code> + <code>&lt;p&gt;</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Dans cette section, <b>un tableau</b> des horaires (3 lignes minimum)</td>
+                        <td><code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>,
+                            <code>&lt;td&gt;</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Dans cette section, <b>une liste</b> des tarifs (3 lignes minimum)</td>
+                        <td><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Un <b>lien vers le site de l'ENT</b></td>
+                        <td><code>&lt;a href="…"&gt;</code></td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Un <b>pied de page</b> : votre nom, le lycée, la date</td>
+                        <td><code>&lt;footer&gt;</code> + <code>&lt;p&gt;</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Ce que le client exige — le style</h3>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Exigence</th>
+                        <th>Piste</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Une <b>couleur de fond</b> sur toute la page</td>
+                        <td><code>body</code>, <code>background-color</code></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Une <b>police de caractère par défaut</b> : Comic Sans MS (exigence du client !)</td>
+                        <td><code>body</code>, <code>font-family</code></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Des <b>bordures</b> sur les sections</td>
+                        <td><code>section</code>, <code>border</code></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Les <b>articles en cartes</b> : un sélecteur pour tous les cibler d'un coup</td>
+                        <td><code>article</code>, fond, bordure, marges</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Un <b>style pour le tableau</b> : bordures fines partout, titres de colonnes
+                            détachés</td>
+                        <td><code>table, th, td</code>, <code>border</code>,
+                            <code>border-collapse</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Un <b>pied de page discret</b> : texte plus petit, séparé par un trait</td>
+                        <td><code>footer</code>, <code>font-size</code>, <code>border-top</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout">
+            <span class="lbl">Matériel nécessaire</span>
+            <ul class="plain">
+                <li>Un <b>éditeur de texte</b> (Notepad++, VS Code…).</li>
+                <li>Un navigateur et les outils de développement (F12).</li>
+                <li>La photo fournie dans les ressources : <code>boutique.jpg</code>.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="heure1">
+        <div class="sec-head"><span class="sec-num">02</span>
+            <h2>Construire la structure</h2><span class="sec-tag">1H</span>
+        </div>
+        <p><b>Objectif :</b> satisfaire les exigences 1 à 9 du client, dans l'ordre. Après chaque étape :
+            <b>enregistrez</b>, <b>rechargez</b> (<kbd>Ctrl + F5</kbd>), <b>observez</b>. Vous créez le fichier
+            <code>brelec.html</code>.
+        </p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 0 — Le squelette de la page</span>
+                    <label class="tick"><input type="checkbox" data-step="a0"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Dans l'éditeur, créez le fichier <code>brelec.html</code> et recopiez le squelette :</p>
+                    <pre class="tree">&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+    &lt;head&gt;
+        &lt;meta charset="UTF-8"&gt;
+        &lt;title&gt;Brelec Informatique&lt;/title&gt;
+    &lt;/head&gt;
+    &lt;body&gt;
+
+    &lt;/body&gt;
+&lt;/html&gt;</pre>
+                    <p>Tout votre travail de l'heure 1 se fait <b>entre les balises <code>&lt;body&gt;</code></b>.</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 1 — Le titre principal (exigence 1)</span>
+                    <label class="tick"><input type="checkbox" data-step="a1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Ajoutez le titre principal et une phrase de présentation de l'entreprise :</p>
+                    <pre class="tree">&lt;h1&gt;Brelec Informatique&lt;/h1&gt;
+&lt;p&gt;Assistance informatique à domicile : dépannage et formation.&lt;/p&gt;</pre>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 2 — La section « Nos services » et ses articles (exigences
+                        2-3)</span>
+                    <label class="tick"><input type="checkbox" data-step="a2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Voici le squelette de la première section, avec son <b>premier</b> article complété.
+                        Complétez le <b>second</b> article vous-même sur le même modèle :</p>
+                    <pre class="tree">&lt;section&gt;
+    &lt;h2&gt;Nos services&lt;/h2&gt;
+    &lt;article&gt;
+        &lt;h3&gt;…&lt;/h3&gt;
+        &lt;p&gt;…&lt;/p&gt;
+    &lt;/article&gt;
+&lt;/section&gt;</pre>
+                    <ul class="plain collapsible">
+                        <li>Comment choisir le texte du second article ?
+                            <ul class="plain">
+                                <li>Relisez le brief : M. Diallo cite <b>deux</b> services. Le premier est fait ;
+                                    le second est la <b>formation des débutants</b>.</li>
+                                <li>Un article = un bloc autonome : son <code>h3</code> annonce, son
+                                    <code>p</code> explique en une phrase.
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">4</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 3 — L'image (exigence 4)</span>
+                    <label class="tick"><input type="checkbox" data-step="a3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Placez la photo <b>dans la section « Nos services »</b>, sous les articles. Le fichier
+                        <code>boutique.jpg</code> est fourni et doit être dans le <b>même dossier</b> que
+                        <code>brelec.html</code> :
+                    </p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">5</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 4 — La section « Infos pratiques » (exigences 5-8)</span>
+                    <label class="tick"><input type="checkbox" data-step="a4"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Deuxième section, sur le même modèle. Le client impose <b>deux articles</b>, puis le
+                        tableau des horaires, la liste des tarifs et le lien ENT. Le squelette des articles
+                        vous est donné ; le tableau, la liste et le lien sont à construire avec les modèles
+                        ci-dessous.</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">6</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 5 — Le pied de page (exigence 9)</span>
+                    <label class="tick"><input type="checkbox" data-step="a5"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Tout en bas de la page, le client veut savoir <b>qui a fait le travail</b> :</p>
+                </div>
+            </li>
+        </ol>
+
+        <div class="callout">
+            <span class="lbl">Point de contrôle</span>
+            <p>Avant de passer au style, faites le <b>tour des 9 exigences</b> : la page
+                affichée dans le navigateur, le code ouvert dans l'éditeur. L'enseignant vous demande
+                d'expliquer <b>une exigence au hasard</b> (quelle balise, pourquoi celle-là).</p>
+        </div>
+    </section>
+
+    <section id="heure2">
+        <div class="sec-head"><span class="sec-num">03</span>
+            <h2>Appliquer le style imposé</h2><span class="sec-tag">1H</span>
+        </div>
+        <p><b>Objectif :</b> créer <code>style.css</code>, le relier à la page, puis satisfaire les 6 exigences
+            de style du client. <b>Une règle à la fois</b> : on écrit, on enregistre, on recharge, on observe.</p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 6 — Créer et relier la feuille de style</span>
+                    <label class="tick"><input type="checkbox" data-step="b1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <ol>
+                        <li>Créez le fichier <code>style.css</code> <b>dans le même dossier</b> que
+                            <code>brelec.html</code>.
+                        </li>
+                        <li>Dans le <code>&lt;head&gt;</code>, reliez la feuille :</li>
+                    </ol>
+                    <pre class="tree">&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+                    <p>Sans ce lien, le navigateur ignore totalement le fichier CSS.</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 7 — Fond et police (exigences 1-2)</span>
+                    <label class="tick"><input type="checkbox" data-step="b2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Une seule règle pour les deux exigences : le <b>corps de la page</b> porte le fond et la
+                        police par défaut. Première règle offerte :</p>
+                    <pre class="tree">body {
+    background-color: #eef2f7;
+    font-family: "Comic Sans MS", sans-serif;
+}</pre>
+                    <p>La valeur <code>sans-serif</code> après la virgule est la police <b>de secours</b> : le
+                        navigateur l'utilise si Comic Sans MS est absente.</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 8 — Bordures des sections (exigence 3)</span>
+                    <label class="tick"><input type="checkbox" data-step="b3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Le client veut ses sections « bien détachées ». Complétez vous-même la règle, avec les
+                        trois valeurs d'une bordure : épaisseur, style, couleur.</p>
+                    <p>Ce que l'on attend de vous :</p>
+                    <ul class="plain">
+                        <li><code>border</code> = quelques <b>pixels</b>, ligne
+                            <b>continue</b>, couleur grise. À vous de choisir vos valeurs.
+                        </li>
+                        <li><code>padding</code> = marge <b>intérieure</b> (le contenu ne colle pas à
+                            la bordure) ; <code>margin</code> = marge <b>extérieure</b> (les blocs ne
+                            se collent pas entre eux).</li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">4</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 9 — Les articles en cartes (exigence 4)</span>
+                    <label class="tick"><input type="checkbox" data-step="b4"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Les <b>quatre</b> articles doivent devenir des cartes : fond blanc, bordure fine,
+                        marges. Un seul sélecteur suffit — c'est la force du CSS :</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">5</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 10 — Le tableau (exigence 5)</span>
+                    <label class="tick"><input type="checkbox" data-step="b5"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Un tableau lisible : bordures fines sur <b>toutes</b> les cellules, titres de colonnes
+                        détachés. Cette fois, trois sélecteurs d'un coup :</p>
+                    <ul class="plain collapsible">
+                        <li>Aide
+                            <ul class="plain">
+                                <li>Sans elle, chaque cellule a sa propre bordure : on voit des doubles
+                                    traits. Avec <code>collapse</code>, les bordures <b>fusionnent</b> en un
+                                    seul trait.</li>
+                                <li><code>th, td</code> = deux sélecteurs séparés par une virgule : la même
+                                    règle pour les deux.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            
+            <li class="step">
+                <div class="step-num">6</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 11 — Le pied de page</span>
+                    <label class="tick"><input type="checkbox" data-step="b6"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Pour finir, un pied de page discret</p>
+                </div>
+            </li>
+
+            <div class="callout">
+                <span class="lbl">Point de contrôle</span>
+                <p>Présentez à l'enseignant : la page <b>complète et stylée</b> dans le navigateur, la feuille
+                    <code>style.css</code> ouverte dans l'éditeur, et l'archive prête à déposer.
+                </p>
+            </div>
+            
+            <li class="step">
+                <div class="step-num">7</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 12 — Rendre son travail</span>
+                    <label class="tick"><input type="checkbox" data-step="b7"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p><b>Livraison</b> : vérifiez les 6 exigences de style, puis préparez votre dépôt sur
+                        Pronote :</p>
+                    <ol>
+                        <li>créez un <b>dossier unique</b> nommé <code>nom_prenom_brelec</code> et mettez-y
+                            <b>tous vos fichiers</b> : <code>brelec.html</code>, <code>style.css</code> et
+                            <code>boutique.jpg</code> (et <code>contact.html</code> si vous avez fait le
+                            bonus) ;
+                        </li>
+                        <li>fermez l'éditeur, puis <b>clic droit sur ce dossier</b> →
+                            <b>« Compresser vers un fichier ZIP »</b> (ou « Envoyer vers → Dossier
+                            compressé ») : Windows crée <code>nom_prenom_brelec.zip</code> ;
+                        </li>
+                        <li>ouvrez <b>Pronote</b> → onglet Travail à faire (ou Dévoirs) → trouvez le dépôt
+                            du TP → <b>ajoutez le fichier zip</b> → validez le dépôt ;</li>
+                        <li>test : dézippez l'archive dans un <b>dossier vide</b> et ouvrez la page — si le
+                            style et l'image sont là, votre dépôt est bon.</li>
+                    </ol>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section id="bonus">
+        <div class="sec-head"><span class="sec-num">04</span>
+            <h2>Bonus — Une deuxième page, liée à la première</h2><span class="sec-tag">Autonome · Pour les
+                rapides</span>
+        </div>
+        <p><b>Mission bonus :</b> M. Diallo rappelle : « Ajoutez une page <b>« Nous contacter »</b>, accessible
+            depuis ma page principale, et qui permette de revenir. Pas de menu compliqué : un simple lien dans
+            chaque sens suffit. » Aucun code fourni : vous avez tout ce qu'il faut.</p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Créer la page contact</span>
+                    <label class="tick"><input type="checkbox" data-step="e1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Créez le fichier <code>contact.html</code> <b>dans le même dossier</b>, avec le même
+                        squelette que <code>brelec.html</code>. Contenu minimum :</p>
+                    <ul class="plain">
+                        <li>un <code>&lt;h1&gt;</code> : « Nous contacter » ;</li>
+                        <li>un paragraphe avec l'adresse et le téléphone de l'entreprise (inventez) ;</li>
+                        <li>un lien mailto vers l'entreprise ;</li>
+                        <li>le même <code>&lt;footer&gt;</code> que la page principale.</li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Relier les deux pages dans les deux sens</span>
+                    <label class="tick"><input type="checkbox" data-step="e2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Dans <code>brelec.html</code>, à la fin de la section « Infos pratiques » :</p>
+                    <pre class="tree">&lt;p&gt;&lt;a href="contact.html"&gt;Nous contacter&lt;/a&gt;&lt;/p&gt;</pre>
+                    <p>Dans <code>contact.html</code>, sous le paragraphe :</p>
+                    <pre class="tree">&lt;p&gt;&lt;a href="brelec.html"&gt;Retour à l'accueil&lt;/a&gt;&lt;/p&gt;</pre>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">Mettre à jour la livraison</span>
+                    <label class="tick"><input type="checkbox" data-step="e3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Mettez <code>contact.html</code> dans votre dossier de livraison,
+                        <b>supprimez l'ancien zip et recréez-le</b> (un zip ne se met pas à jour tout seul),
+                        puis redéposez-le sur Pronote. Refaites le test dans un dossier vide : depuis la page
+                        principale, cliquez jusqu'à la page contact, puis revenir. Si la boucle fonctionne,
+                        la livraison est complète.
+                    </p>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section id="livrables">
+        <div class="sec-head"><span class="sec-num">05</span>
+            <h2>Ce que je dois rendre</h2><span class="sec-tag">Checklist</span>
+        </div>
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">✓</div>
+                <div class="step-head">
+                    <span class="step-title">Compte rendu complété</span>
+                    <label class="tick"><input type="checkbox" data-step="r1"><span>Rendu</span></label>
+                </div>
+            </li>
+            <li class="step">
+                <div class="step-num">✓</div>
+                <div class="step-head">
+                    <span class="step-title">Le site à trois fichiers</span>
+                    <label class="tick"><input type="checkbox" data-step="r2"><span>Rendu</span></label>
+                </div>
+                <div class="step-body">
+                    <ul class="plain">
+                        <li><code>brelec.html</code> : les 9 exigences de structure.</li>
+                        <li><code>style.css</code> : les 6 exigences de style.</li>
+                        <li><code>boutique.jpg</code> affichée dans la page.</li>
+                        <li>Le tout dans <code>nom_prenom_brelec.zip</code>.</li>
+                        <li><b>Bonus (facultatif)</b> : <code>contact.html</code> reliée dans les deux sens.</li>
+                    </ul>
+                </div>
+            </li>
+        </ol>
+        <div class="callout">
+            <span class="lbl">Dépôt sur Pronote</span>
+            <p>Un dépôt à la fin de la séance : le <b>dossier compressé</b> <code>nom_prenom_brelec.zip</code> (procédure détaillée à l'étape 12).</p>
+        </div>
+    </section>
+
+    <section id="evaluation">
+        <div class="sec-head"><span class="sec-num">06</span>
+            <h2>Comment vous êtes évalué</h2><span class="sec-tag">Grille client</span>
+        </div>
+        <div class="tw">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Critère</th>
+                        <th>Le client accepte si…</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Structure conforme</b></td>
+                        <td>Les 9 exigences sont là, avec les bonnes balises et une hiérarchie de titres
+                            cohérente (h1 → h2 → h3).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Style conforme</b></td>
+                        <td>Les 6 exigences sont réalisées dans <code>style.css</code>, relié à la page.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Rendu propre</b></td>
+                        <td>Page lisible, image affichée, tableau net, aucune mise en forme dans le HTML.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Livraison complète</b></td>
+                        <td>Archive testée dans un dossier vide : tout s'affiche, y compris le style et
+                            l'image.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Code expliqué</b></td>
+                        <td>Vous savez justifier chaque balise et chaque règle demandée au point de
+                            contrôle.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>1ʳᵉ Bac Pro CIEL — Séquence Web — Lycée Charlie Chaplin</strong></p>
+        <p>Cours et TP par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+    </footer>
+</body>
+
+</html>
