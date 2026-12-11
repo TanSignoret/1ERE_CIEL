@@ -1,0 +1,46 @@
+/* Exigences 1 et 2 : couleur de fond + police par défaut (Comic Sans MS) */
+body {
+    background-color: #eef2f7;
+    font-family: "Comic Sans MS", sans-serif;
+    color: #2b2f33;
+}
+
+/* Exigence 3 : bordures sur les sections */
+section {
+    border: 2px solid #1a5276;
+    margin: 20px 0;
+    padding: 15px;
+}
+
+/* Exigence 4 : sélecteur pour les articles → cartes */
+article {
+    background-color: white;
+    border: 1px solid #b0b8c1;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+/* Exigence 5 : style du tableau */
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border: 1px solid gray;
+    padding: 8px;
+}
+
+th {
+    background-color: #1a5276;
+    color: white;
+}
+
+/* Exigence 6 : pied de page discret */
+footer {
+    border-top: 2px solid #1a5276;
+    margin-top: 30px;
+    padding-top: 10px;
+    font-size: 0.9em;
+    color: #555555;
+}
