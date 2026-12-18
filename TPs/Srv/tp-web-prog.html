@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TP CIEL — Mission studio : réparer et finir le jeu</title>
+    <link rel="stylesheet" href="../../Ressources/style.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const listItems = document.querySelectorAll('ul.plain > li');
+            listItems.forEach(item => {
+                if (item.querySelector('ul')) {
+                    item.addEventListener('click', function (e) {
+                        if (e.target.tagName === 'A' || e.target.tagName === 'INPUT') return;
+                        this.classList.toggle('active');
+                    });
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <header class="hero col">
+        <div class="eyebrow">Séquence Web — Mission studio</div>
+        <h1>Mission studio : réparer et finir le jeu</h1>
+
+        <div class="chips">
+            <span class="chip">1RE Bac Pro CIEL</span>
+            <span class="chip">Durée : 2 h</span>
+            <span class="chip">HTML · CSS · JavaScript</span>
+        </div>
+    </header>
+
+    <section id="brief">
+        <div class="sec-head"><span class="sec-num">01</span>
+            <h2>Le brief du studio</h2><span class="sec-tag">Contexte pro</span>
+        </div>
+        <div class="callout">
+            <span class="lbl">La demande du studio PixelPlay</span>
+            <p>« Bonjour, je suis Aya, cheffe de projet au <b>studio PixelPlay</b>. Notre stagiaire a laissé un
+                jeu de casse-briques <b>inachevé</b> : quelques réglages faux, du code à moitié écrit, et
+                deux fonctions jamais écrites. Le jeu doit être <b>jouable et publié en ligne</b> ce soir.
+                Récupérez le projet, corrigez les <b>11 défis</b> marqués dans le code (du plus simple au plus
+                costaud), testez, et mettez-le <b>en ligne</b>. Bonne chance ! »</p>
+        </div>
+
+        <h3>Contexte</h3>
+        <p>Depuis le début de l'année, nous avons vu :</p>
+        <ul class="plain">
+            <li>le <b>HTML</b> pour créer la page web et ses éléments (titre, zone de jeu, score, boutons) ;</li>
+            <li>le <b>CSS</b> pour habiller la page (couleurs, disposition, mode sombre) ;</li>
+            <li>le <b>JavaScript</b> pour programmer. En programmation web, on utilise JavaScript pour animer les pages.
+            </li>
+        </ul>
+        <p>Il va falloir explorer ces langages et les utiliser pour réparer le jeu, puis le publier sur
+            internet avec un service utilisé par tous les développeurs : <b>GitHub</b>.</p>
+
+        <h3>Récupérer et tester le projet (à faire maintenant)</h3>
+        <p>Le projet du studio est hébergé sur la forge de l'Éducation nationale. Pour récupérer une copie
+            de travail sur votre poste, ouvrez un terminal et clonez le dépôt :</p>
+        <pre class="tree">git clone https://forge.apps.education.fr/tanguysignoret/1ere_web_game.git</pre>
+        <p>Ouvrez ensuite le dossier <code>1ere_web_game</code> dans votre éditeur. Il contient les trois
+            fichiers du jeu : <code>index.html</code>, <code>style.css</code> et <code>script.js</code>.</p>
+        <ol>
+            <li>Ouvrez <code>index.html</code> dans le navigateur : la page se charge, mais le jeu est
+                <b>cassé</b>. C'est normal — c'est votre mission.
+            </li>
+            <li>ouvrez la <b>console</b> (F12 → Console) : elle reste ouverte pendant tout le TP. C'est
+                votre tableau de bord : chaque erreur affichée a un numéro de ligne qui pointe vers le
+                problème.</li>
+        </ol>
+        <div class="callout">
+            <span class="lbl">Comment lire un défi dans le code</span>
+            <p>Chaque défi est marqué par un commentaire du type
+                <code>// DÉFI 5 : ...</code>. La ligne à corriger est juste en dessous, avec ce qu'il faut
+                <b>changer</b>, <b>compléter</b> ou <b>écrire</b>. Après chaque défi : enregistrez, rechargez
+                (<kbd>Ctrl + F5</kbd>), observez, cochez.
+            </p>
+        </div>
+    </section>
+
+    <section id="defis">
+        <div class="sec-head"><span class="sec-num">02</span>
+            <h2>Les défis : réparer et finir le jeu</h2><span class="sec-tag">Défis 1 à 11</span>
+        </div>
+        <p><b>Objectif :</b> corriger les <b>11 défis</b> du stagiaire, dans l'ordre : d'abord de simples
+            <b>réglages</b>, puis du <b>code à compléter</b>, et enfin des <b>fonctions à écrire entièrement</b>.
+            Ici, on ne devine pas : on <b>lit les commentaires</b> du code et on observe ce que fait la balle.
+        </p>
+
+        <h3>Partie A — Les réglages du stagiaire (défis 1 à 4)</h3>
+        <p>Quatre corrections toutes simples, pour prendre en main le projet : deux dans le CSS, deux dans
+            le JS. Une seule <b>valeur</b> à changer à chaque fois.</p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 1 — La page est illisible (dans style.css)</span>
+                    <label class="tick"><input type="checkbox" data-step="a1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Le stagiaire a mis un fond <b>noir</b>… et un texte <b>noir</b>. Aya veut un fond sombre
+                        élégant (bleu nuit) et un texte clair. Corrigez <b>une valeur</b> dans
+                        <code>style.css</code> (zone DÉFI 1).
+                    </p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 2 — Le titre du jeu a disparu (dans style.css)</span>
+                    <label class="tick"><input type="checkbox" data-step="a2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Le <code>h1</code> est bien dans le HTML, mais on ne le voit pas : sa couleur est
+                        identique au fond. Donnez-lui une couleur qui <b>contraste</b> (zone DÉFI 2).</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 3 — La balle est endormie (dans script.js)</span>
+                    <label class="tick"><input type="checkbox" data-step="a3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>La constante <code>VITESSE</code> vaut <code>0.3</code> : la balle rampe. Aya veut
+                        une vitesse de <b>4</b>. Une valeur à changer (zone DÉFI 3).</p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">4</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 4 — Il n'y a presque pas de briques (dans script.js)</span>
+                    <label class="tick"><input type="checkbox" data-step="a4"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>La constante <code>LIGNES</code> vaut <code>1</code> : une seule rangée de briques,
+                        triste. Aya en veut <b>5</b>. Une valeur à changer (zone DÉFI 4).</p>
+                </div>
+            </li>
+        </ol>
+
+        <h3>Partie B — Compléter le code (défis 5 à 8)</h3>
+        <p>Le squelette des fonctions existe, mais le stagiaire a laissé des lignes fausses ou vides. Vous
+            lisez, vous comprenez, vous complétez.</p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">5</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 5 — La raquette ne bouge pas (complétion)</span>
+                    <label class="tick"><input type="checkbox" data-step="b1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>La fonction <code>deplacerRaquette(touche)</code> est appelée quand on appuie sur
+                        ← ou →, mais les lignes qu'elle contient ne changent rien
+                        (<code>raquetteX = raquetteX</code>…). Complétez les deux lignes pour que la
+                        raquette recule avec ← et avance avec → (de <b>20 pixels</b> par appui).</p>
+                    <ul class="plain collapsible">
+                        <li>Indice
+                            <ul class="plain">
+                                <li>« reculer » = enlever 20 : <code>raquetteX = raquetteX - 20;</code>.
+                                    « avancer » : à vous.</li>
+                                <li>Les deux lignes de <b>garde-fou</b> en dessous empêchent la raquette de
+                                    sortir du canvas : ne les touchez pas, lisez-les, elles sont utiles.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">6</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 6 — La balle traverse les murs (complétion)</span>
+                    <label class="tick"><input type="checkbox" data-step="b2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>La fonction <code>rebondir()</code> gère les murs. Le mur de gauche est correct
+                        (regardé, il sert d'exemple) : quand la balle touche <code>x &lt; 0</code>, elle
+                        repart vers la droite (<code>dirX = 1</code>). Corrigez les deux lignes fausses :
+                        le <b>mur droit</b> et le <b>plafond</b> (la balle doit repartir vers l'intérieur
+                        du plateau).</p>
+                    <ul class="plain collapsible">
+                        <li>Indice
+                            <ul class="plain">
+                                <li><code>dirX</code> et <code>dirY</code> valent <b>1</b> (vers la
+                                    droite / le bas) ou <b>-1</b> (vers la gauche / le haut).</li>
+                                <li>Au mur droit (<code>balleX &gt; LARG</code>), la balle doit aller…
+                                    vers la gauche. Au plafond (<code>balleY &lt; 0</code>), vers… le bas.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">7</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 7 — La balle ne rebondit pas sur la raquette (complétion)</span>
+                    <label class="tick"><input type="checkbox" data-step="b3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Dans <code>rebondRaquette()</code>, la condition pour toucher la raquette est
+                        écrite (balle au niveau de la raquette, et entre ses bords) : regardez-la, elle est
+                        correcte. La ligne <b>dans</b> le <code>if</code> est fausse : la balle doit repartir
+                        <b>vers le haut</b>.
+                    </p>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">8</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 8 — Les briques ne cassent pas (complétion)</span>
+                    <label class="tick"><input type="checkbox" data-step="b4"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Dans <code>collisionBriques()</code>, quand la balle touche une brique vivante,
+                        trois choses doivent arriver — deux lignes sont fausses, une est à ajouter :</p>
+                    <ul class="plain">
+                        <li>la brique doit devenir <b>morte</b> (elle ne se dessinera plus) ;</li>
+                        <li>la balle doit <b>repartir vers le bas</b> ;</li>
+                        <li>le <b>score</b> doit augmenter de 1 <b>et</b> s'afficher dans la page
+                            (cherchez l'élément <code>&lt;span id="score"&gt;</code> dans le HTML).</li>
+                    </ul>
+                    <ul class="plain collapsible">
+                        <li>Indice
+                            <ul class="plain">
+                                <li>La brique : <code>b.vivante</code> doit passer à quelle valeur ?</li>
+                                <li>Le score : <code>score = score + 1;</code> puis
+                                    <code>document.getElementById("score").textContent = score;</code>
+                                    — cette seconde ligne vous est donnée, recopiez-la telle quelle
+                                    dans le bon endroit.
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ol>
+
+        <div class="callout">
+            <span class="lbl">Point de contrôle n°1</span>
+            <p>Présentez à l'enseignant : le <b>jeu jouable</b> — la balle rebondit sur les murs, la
+                raquette et les briques, le score monte. L'enseignant vous demande de montrer <b>une ligne
+                    que vous avez écrite</b> et d'expliquer ce qu'elle fait, mot par mot.</p>
+        </div>
+
+        <h3>Partie C — Écrire les fonctions manquantes (défis 9 et 10)</h3>
+        <p>Le plus dur. Deux fonctions sont <b>appelées</b> par le jeu mais n'ont <b>jamais été écrites</b> :
+            leurs accolades sont vides. Le jeu ne peut pas finir tant qu'elles n'existent pas. Les
+            commentaires décrivent exactement le comportement attendu ; à vous d'écrire le code.</p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">9</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 9 — Écrire finDePartie() (création)</span>
+                    <label class="tick"><input type="checkbox" data-step="c1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>La boucle de jeu appelle <code>finDePartie()</code> à chaque image. Écrivez-la
+                        entièrement, avec les deux règles :</p>
+                    <ul class="plain">
+                        <li><b>perdu</b> : si la balle est tombée sous le canvas
+                            (<code>balleY &gt; HAUT</code>), la partie s'arrête et le message
+                            « Perdu ! » s'affiche dans l'élément <code>&lt;div id="message"&gt;</code> ;</li>
+                        <li><b>gagné</b> : si toutes les briques sont mortes (regardez comment la boucle
+                            de <code>collisionBriques()</code> parcourt le tableau, et cherchez comment
+                            tester si <b>aucune</b> n'est vivante), la partie s'arrête et le message
+                            « Bravo, niveau terminé ! » s'affiche.</li>
+                    </ul>
+                    <ul class="plain collapsible">
+                        <li>Indice : arrêter la partie
+                            <ul class="plain">
+                                <li>La variable <code>fini</code> vaut <code>false</code> pendant la
+                                    partie. Regardez la <b>première ligne</b> de <code>boucle()</code> :
+                                    elle dit « si fini, ne rien faire ». Il suffit donc de mettre
+                                    <code>fini</code> à <code>true</code> pour tout arrêter.
+                                </li>
+                                <li>Pour afficher un message :
+                                    <code>document.getElementById("message").textContent = "…";</code>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">10</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 10 — Écrire rejouer() (création)</span>
+                    <label class="tick"><input type="checkbox" data-step="c2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Le bouton « Rejouer » de la page appelle <code>rejouer()</code>, qui n'existe pas
+                        encore. Écrivez-la entièrement : elle doit <b>remettre la partie à zéro</b> puis
+                        <b>relancer le jeu</b>. Inspirez-vous de ce que fait le script au démarrage
+                        (regardez le bas du fichier).
+                    </p>
+                    <ul class="plain collapsible">
+                        <li>Indice : la check-list de rejouer()
+                            <ul class="plain">
+                                <li>le score remis à <b>0</b> <b>et</b> affiché ;</li>
+                                <li>les briques recréées (une fonction existe déjà pour ça) ;</li>
+                                <li>la balle recentrée au milieu, la raquette aussi ;</li>
+                                <li>le message effacé (texte vide) et <code>fini</code> remis à
+                                    <code>false</code> ;
+                                </li>
+                                <li>la boucle relancée avec <code>boucle()</code>.</li>
+                                <li>Pour éviter que la boucle se lance deux fois : la variable
+                                    <code>enCours</code> vaut <code>true</code> pendant une partie.
+                                    Commencez donc <code>rejouer()</code> par
+                                    « si <code>enCours</code> est vrai, ne rien faire », puis
+                                    mettez-la à <code>true</code> avant de relancer
+                                    <code>boucle()</code>. (Regardez la première ligne de
+                                    <code>boucle()</code> : quand <code>fini</code> vaut vrai, elle
+                                    remet <code>enCours</code> à <code>false</code> toute seule.)
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ol>
+
+        <div class="callout">
+            <span class="lbl">Point de contrôle n°2</span>
+            <p>Présentez à l'enseignant : une partie <b>complète</b> — perdue ou gagnée, le message
+                s'affiche, et « Rejouer » repart proprement (une seule balle, pas de double vitesse).
+                L'enseignant vous demande de montrer <b>une de vos deux fonctions</b> et de la raconter
+                étape par étape.</p>
+        </div>
+
+        <h3>Partie D — Le défi bonus (défi 11)</h3>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">11</div>
+                <div class="step-head">
+                    <span class="step-title">Défi 11 (bonus) — Le mode sombre (création)</span>
+                    <label class="tick"><input type="checkbox" data-step="d1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Aya adore le jeu, mais joue le soir : elle veut un <b>bouton « Mode sombre »</b>.
+                        Le bouton existe déjà dans le HTML et appelle
+                        <code>basculerModeSombre()</code> — la fonction est vide. À vous de l'écrire :
+                        ajouter (ou retirer) la classe <code>sombre</code> sur le <code>body</code> à
+                        chaque clic. La classe <code>.sombre</code> existe déjà dans
+                        <code>style.css</code> — lisez-la pour comprendre ce qu'elle change.
+                    </p>
+                    <ul class="plain collapsible">
+                        <li>Indice
+                            <ul class="plain">
+                                <li>Cherchez dans vos souvenirs de la séance précédente :
+                                    <code>classList.toggle("sombre")</code> sur le body. Une ligne.
+                                </li>
+                                <li>Testez plusieurs clics : le mode doit <b>basculer</b>, pas
+                                    s'activer une seule fois.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </li>
+        </ol>
+    </section>
+
+    <section id="deploiement">
+        <div class="sec-head"><span class="sec-num">03</span>
+            <h2>Déployer le jeu sur internet</h2><span class="sec-tag">GitHub · Pages</span>
+        </div>
+        <p>Vous pourrez trouver la procédure de déploiement dans la documentation de GitHub : <a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub Pages</a></p>
+        <p><b>Objectif :</b> le jeu est réparé, il reste à le <b>publier en ligne</b>, avec une vraie
+            adresse que n'importe qui peut ouvrir. Pour un site fait de simples fichiers (comme le nôtre),
+            le service <b>GitHub Pages</b> fait tout le travail : il héberge nos trois fichiers et les
+            sert comme un vrai serveur web. La procédure officielle est
+            <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">dans
+                la documentation de GitHub</a> — nous allons la suivre.
+        </p>
+
+        <ol class="steps">
+            <li class="step">
+                <div class="step-num">1</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 1 — Créer un compte GitHub</span>
+                    <label class="tick"><input type="checkbox" data-step="e1"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Dans le navigateur, allez sur <code>github.com</code> puis cliquez sur
+                        <b>Sign up</b> (en haut à droite). Remplissez les trois champs :
+                    </p>
+                    <ul class="plain">
+                        <li><b>Email address</b> : votre adresse de messagerie ;</li>
+                        <li><b>Password</b> : un mot de passe solide (au moins 15 caractères) ;</li>
+                        <li><b>Username</b> : votre identifiant public — il apparaîtra dans l'adresse de
+                            votre site, choisissez-le sérieusement (ex. <code>prenom-nom</code>).</li>
+                    </ul>
+                    <p>Suivez ensuite les écrans de vérification (puzzle proposé par GitHub, code
+                        reçu par e-mail) et connectez-vous.</p>
+                    <svg viewBox="0 0 720 300" role="img" aria-label="Écran d'inscription GitHub (schéma)">
+                        <rect x="0" y="0" width="720" height="300" fill="#f6f8fa" />
+                        <rect x="0" y="0" width="720" height="46" fill="#e1e4e8" />
+                        <circle cx="26" cy="23" r="7" fill="#ff5f57" />
+                        <circle cx="48" cy="23" r="7" fill="#febc2e" />
+                        <circle cx="70" cy="23" r="7" fill="#28c840" />
+                        <rect x="120" y="11" width="480" height="24" rx="12" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="140" y="28" font-family="sans-serif" font-size="13"
+                            fill="#57606a">https://github.com/signup</text>
+                        <text x="80" y="90" font-family="sans-serif" font-size="16" font-weight="bold"
+                            fill="#24292f">Create your account</text>
+                        <text x="80" y="120" font-family="sans-serif" font-size="12" fill="#57606a">Email address</text>
+                        <rect x="80" y="126" width="400" height="28" rx="6" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="90" y="145" font-family="sans-serif" font-size="12"
+                            fill="#57606a">prenom.nom@exemple.fr</text>
+                        <text x="80" y="175" font-family="sans-serif" font-size="12" fill="#57606a">Password</text>
+                        <rect x="80" y="181" width="400" height="28" rx="6" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="90" y="200" font-family="sans-serif" font-size="12"
+                            fill="#57606a">•••••••••••••••</text>
+                        <text x="80" y="230" font-family="sans-serif" font-size="12" fill="#57606a">Username</text>
+                        <rect x="80" y="236" width="400" height="28" rx="6" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="90" y="255" font-family="sans-serif" font-size="12"
+                            fill="#57606a">tansignoret</text>
+                        <rect x="500" y="181" width="140" height="83" rx="6" fill="#2da44e" />
+                        <text x="520" y="218" font-family="sans-serif" font-size="14" fill="#ffffff"
+                            text-anchor="middle" transform="translate(50,0)">Continue</text>
+                        <text x="520" y="243" font-family="sans-serif" font-size="11" fill="#ffffff"
+                            text-anchor="middle" transform="translate(50,0)">puis : Verify puzzle</text>
+                    </svg>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">2</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 2 — Créer un dépôt (repository)</span>
+                    <label class="tick"><input type="checkbox" data-step="e2"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Une fois connecté, cliquez sur l'icône <b>+</b> en haut à droite, puis
+                        <b>New repository</b>. C'est le « dossier en ligne » qui contiendra les fichiers
+                        du jeu. Trois réglages importants :
+                    </p>
+                    <ul class="plain">
+                        <li><b>Repository name</b> : <code>1ere_web_game</code> (le nom apparaîtra
+                            dans l'adresse du site, restez simple) ;</li>
+                        <li><b>Public</b> : sélectionnez cette option — le dépôt doit être public
+                            pour que GitHub Pages serve le site gratuitement ;</li>
+                        <li>descendez et cliquez sur le bouton vert <b>Create repository</b>.</li>
+                    </ul>
+                    <img src="https://docs.github.com/assets/cb-29762/mw-1440/images/help/repository/repo-create-global-nav-update.webp" alt="Écran de création d'un dépôt GitHub (capture)" />
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">3</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 3 — Ajouter les fichiers du jeu dans le dépôt</span>
+                    <label class="tick"><input type="checkbox" data-step="e3"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>GitHub affiche la page (encore vide) de votre dépôt. Pas besoin de la ligne de
+                        commande ici : on utilise le bouton <b>Add file</b> :</p>
+                    <ol>
+                        <li>cliquez sur <b>Add file</b> → <b>Upload files</b> ;</li>
+                        <li>faites <b>glisser-déposer</b> vos trois fichiers
+                            (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>)
+                            dans la zone prévue — ou cliquez sur <b>choose your files</b> ;</li>
+                        <li>descendez, puis cliquez sur le bouton vert <b>Commit changes</b> :
+                            c'est le « enregistrer » de GitHub, il fige vos fichiers dans le dépôt.</li>
+                    </ol>
+                    <svg viewBox="0 0 720 300" role="img" aria-label="Écran d'ajout de fichiers GitHub (schéma)">
+                        <rect x="0" y="0" width="720" height="300" fill="#f6f8fa" />
+                        <rect x="0" y="0" width="720" height="46" fill="#e1e4e8" />
+                        <circle cx="26" cy="23" r="7" fill="#ff5f57" />
+                        <circle cx="48" cy="23" r="7" fill="#febc2e" />
+                        <circle cx="70" cy="23" r="7" fill="#28c840" />
+                        <rect x="120" y="11" width="480" height="24" rx="12" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="140" y="28" font-family="sans-serif" font-size="13"
+                            fill="#57606a">https://github.com/tanguy-signoret/1ere_web_game</text>
+                        <text x="80" y="85" font-family="sans-serif" font-size="14" font-weight="bold"
+                            fill="#24292f">tanguy-signoret / 1ere_web_game</text>
+                        <rect x="440" y="66" width="130" height="30" rx="6" fill="#2da44e" />
+                        <text x="505" y="86" font-family="sans-serif" font-size="13" fill="#ffffff"
+                            text-anchor="middle">Add file ▾</text>
+                        <rect x="440" y="100" width="160" height="28" rx="6" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="452" y="119" font-family="sans-serif" font-size="12" fill="#24292f">Upload files</text>
+                        <rect x="80" y="150" width="560" height="90" rx="8" fill="#ffffff" stroke="#c9d1d9"
+                            stroke-dasharray="8 6" />
+                        <text x="360" y="192" font-family="sans-serif" font-size="13" fill="#57606a"
+                            text-anchor="middle">Drag files here to add them to your repository</text>
+                        <text x="360" y="212" font-family="sans-serif" font-size="12" fill="#57606a"
+                            text-anchor="middle">index.html · style.css · script.js</text>
+                        <rect x="80" y="256" width="170" height="30" rx="6" fill="#2da44e" />
+                        <text x="165" y="276" font-family="sans-serif" font-size="13" fill="#ffffff"
+                            text-anchor="middle">Commit changes</text>
+                    </svg>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">4</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 4 — Activer GitHub Pages (le générateur de pages statiques)</span>
+                    <label class="tick"><input type="checkbox" data-step="e4"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>C'est l'étape magique : GitHub <b>héberge</b> le site. Sur la page de votre dépôt :</p>
+                    <ol>
+                        <li>cliquez sur <b>Settings</b> (onglet en haut du dépôt) ;</li>
+                        <li>dans le menu de gauche, cliquez sur <b>Pages</b> ;</li>
+                        <li>cherchez la zone <b>Build and deployment</b> : choisissez le déploiement
+                            par <b>branche</b> (<i>Deploy from a branch</i>), sélectionnez la branche
+                            <b>main</b> et le dossier <b>root</b>, puis <b>Save</b>.
+                        </li>
+                    </ol>
+                    <p>GitHub travaille une à deux minutes (la barre passe du violet au vert), puis
+                        affiche l'adresse de votre site en ligne :</p>
+                    <pre class="tree">https://votre-pseudo.github.io/1ere_web_game/</pre>
+                    <svg viewBox="0 0 720 330" role="img" aria-label="Écran Settings puis Pages de GitHub (schéma)">
+                        <rect x="0" y="0" width="720" height="330" fill="#f6f8fa" />
+                        <rect x="0" y="0" width="720" height="46" fill="#e1e4e8" />
+                        <circle cx="26" cy="23" r="7" fill="#ff5f57" />
+                        <circle cx="48" cy="23" r="7" fill="#febc2e" />
+                        <circle cx="70" cy="23" r="7" fill="#28c840" />
+                        <rect x="120" y="11" width="500" height="24" rx="12" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="140" y="28" font-family="sans-serif" font-size="13"
+                            fill="#57606a">https://github.com/tanguy-signoret/1ere_web_game/settings/pages</text>
+                        <text x="80" y="80" font-family="sans-serif" font-size="14" font-weight="bold"
+                            fill="#24292f">Settings</text>
+                        <rect x="80" y="96" width="150" height="28" rx="6" fill="#eaeef2" stroke="#afb8c1" />
+                        <text x="100" y="115" font-family="sans-serif" font-size="12" fill="#24292f">⚙ General</text>
+                        <rect x="80" y="130" width="150" height="28" rx="6" fill="#ddf4e2" stroke="#2da44e" />
+                        <text x="100" y="149" font-family="sans-serif" font-size="12" fill="#24292f">Pages ✓
+                            (cliqué)</text>
+                        <text x="270" y="90" font-family="sans-serif" font-size="15" font-weight="bold"
+                            fill="#24292f">GitHub Pages</text>
+                        <text x="270" y="120" font-family="sans-serif" font-size="12" fill="#57606a">Build and
+                            deployment — Source</text>
+                        <rect x="270" y="128" width="260" height="26" rx="6" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="282" y="146" font-family="sans-serif" font-size="12" fill="#24292f">Deploy from a
+                            branch ▾</text>
+                        <text x="270" y="182" font-family="sans-serif" font-size="12" fill="#57606a">Branch</text>
+                        <rect x="270" y="190" width="120" height="26" rx="6" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="282" y="208" font-family="sans-serif" font-size="12" fill="#24292f">main ▾</text>
+                        <rect x="400" y="190" width="120" height="26" rx="6" fill="#ffffff" stroke="#c9d1d9" />
+                        <text x="412" y="208" font-family="sans-serif" font-size="12" fill="#24292f">/(root) ▾</text>
+                        <rect x="540" y="190" width="80" height="26" rx="6" fill="#2da44e" />
+                        <text x="580" y="208" font-family="sans-serif" font-size="12" fill="#ffffff"
+                            text-anchor="middle">Save</text>
+                        <rect x="270" y="238" width="350" height="46" rx="6" fill="#ddf4e2" stroke="#2da44e" />
+                        <text x="286" y="258" font-family="sans-serif" font-size="12" fill="#24292f">Your site is live
+                            at :</text>
+                        <text x="286" y="276" font-family="sans-serif" font-size="12" font-weight="bold"
+                            fill="#0969da">https://tanguy-signoret.github.io/1ere_web_game/</text>
+                        <text x="270" y="310" font-family="sans-serif" font-size="11" fill="#57606a">Patientez 1 à 2
+                            minutes puis rechargez la page (F5) : le lien vert apparaît.</text>
+                    </svg>
+                </div>
+            </li>
+
+            <li class="step">
+                <div class="step-num">5</div>
+                <div class="step-head">
+                    <span class="step-title">Étape 5 — Tester l'adresse et la partager</span>
+                    <label class="tick"><input type="checkbox" data-step="e5"><span>Fait</span></label>
+                </div>
+                <div class="step-body">
+                    <p>Ouvrez l'adresse de votre site dans le navigateur, et faites-la ouvrir par
+                        <b>votre voisin</b> : le jeu se joue <b>depuis internet</b>, sur n'importe quel
+                        poste, sans installation. Copiez l'adresse dans votre compte rendu : c'est
+                        <b>l'URL de livraison</b> que le studio attendait.
+                    </p>
+                    <p class="note">Ce que vous venez de faire s'appelle <b>déployer un site statique</b> :
+                        trois fichiers, un hébergeur (GitHub), une URL publique. C'est exactement ce que
+                        fait le studio pour ses jeux — et ce que font des millions de sites.</p>
+                </div>
+            </li>
+        </ol>
+
+        <div class="callout">
+            <span class="lbl">Point de contrôle n°3 — mise en ligne</span>
+            <p>Présentez à l'enseignant : le jeu <b>jouable en ligne</b> à votre adresse
+                <code>pseudo.github.io</code>, ouverte depuis le poste voisin. L'enseignant vérifie que
+                l'URL figure dans votre compte rendu.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>1ʳᵉ Bac Pro CIEL — Séquence Web — Lycée Charlie Chaplin</strong></p>
+        <p>Cours et TP par <strong>Tanguy Signoret</strong> | <a
+                href="mailto:tanguy.signoret@ac-lyon.fr">tanguy.signoret@ac-lyon.fr</a></p>
+    </footer>
+</body>
+
+</html>
